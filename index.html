@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フィリピン専門シッターサービス - 戦略的ピボット計画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(238, 90, 82, 0.3);
+        }
+        
+        .summary h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .pivot-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .pivot-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pivot-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .pivot-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .pivot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pivot-card.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pivot-card.recommended {
+            border-color: #4CAF50;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+        }
+        
+        .pivot-card.recommended::after {
+            content: '推奨';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .card-summary {
+            transition: all 0.3s ease;
+        }
+        
+        .card-details {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s ease;
+            margin-top: 0;
+        }
+        
+        .card-details.expanded {
+            max-height: 2000px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+        
+        .detail-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .detail-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .detail-tab.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+        
+        .detail-content {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .click-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .expand-icon {
+            float: right;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .detail-section h5 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .metric-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .pivot-1 { --accent-color: #3498db; }
+        .pivot-2 { --accent-color: #e74c3c; }
+        .pivot-3 { --accent-color: #f39c12; }
+        
+        .pivot-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .pivot-card .subtitle {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pros, .cons {
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .pros {
+            background: #e8f5e8;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .cons {
+            background: #ffeaa7;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .pros h4 { color: #4CAF50; }
+        .cons h4 { color: #f39c12; }
+        
+        .implementation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .implementation h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .timeline h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .timeline-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn.secondary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+        }
+        
+        .risk-analysis {
+            background: #fff5f5;
+            border: 2px solid #fed7d7;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .risk-analysis h3 {
+            color: #e53e3e;
+            margin-bottom: 15px;
+        }
+        
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .risk-icon {
+            color: #e53e3e;
+            margin-right: 10px;
+            font-weight: bold;
+            min-width: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .content { padding: 20px; }
+            .pivot-options { grid-template-columns: 1fr; }
+            .pros-cons { grid-template-columns: 1fr; }
+            .timeline-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 フィリピン専門シッターサービス</h1>
+            <p>戦略的ピボット計画 2025</p>
+        </div>
+        
+        <div class="content">
+            <div class="summary">
+                <h2>💡 現状分析と戦略的判断</h2>
+                <p><strong>課題:</strong> 24時間住み込み体制は日本の労働基準法により困難。複数ターゲットで焦点が散漫。フィリピン人雇用の法的手続きが複雑。</p>
+                <p><strong>機会:</strong> 2025年育児・介護休業法改正によりテレワーク・ベビーシッター支援需要が拡大。2025年問題で約38万人の介護人材不足が予測される中、多世代ケアサービスの需要が急増。</p>
+            </div>
+            
+            <div class="pivot-options">
+                <div class="pivot-card pivot-1 recommended" onclick="toggleDetails(this, 'strategy-a')">
+                    <div class="card-summary">
+                        <h3>🚀 戦略A: 企業向けB2B多世代ケアプラットフォーム</h3>
+                        <div class="subtitle">法改正対応の包括ケアサービス</div>
+                        <span class="expand-icon">▼</span>
+                        
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ メリット</h4>
+                                <ul>
+                                    <li>企業ベビーシッター割引券制度の拡大</li>
+                                    <li>2025年4月テレワーク支援義務化対応</li>
+                                    <li>高単価・安定収益モデル</li>
+                                    <li>法的リスクの分散</li>
+                                    <li>スケールしやすい事業構造</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>⚠️ 課題</h4>
+                                <ul>
+                                    <li>営業力とB2B経験が必要</li>
+                                    <li>初期投資コストが高い</li>
+                                    <li>契約締結まで時間がかかる</li>
+                                    <li>大企業との競合可能性</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-details" id="details-strategy-a">
+                        <div class="detail-tabs">
+                            <div class="detail-tab active" onclick="switchTab(event, 'tab-a-market')">📊 市場分析</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-a-business')">💼 事業モデル</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-a-financial')">💰 収益予測</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-a-implementation')">🚀 実装プラン</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-a-risk')">⚠️ リスク分析</div>
+                        </div>
+                        
+                        <div id="tab-a-market" class="detail-content active">
+                            <div class="detail-section">
+                                <h5>🎯 ターゲット市場</h5>
+                                <p><strong>プライマリー:</strong> 従業員300人超の企業（法改正義務対象：約1.2万社）</p>
+                                <p><strong>セカンダリー:</strong> 100-300人企業（努力義務対象：約5万社）</p>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">6.2万社</div>
+                                        <div class="metric-label">総対象企業</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">2,500億円</div>
+                                        <div class="metric-label">市場規模</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">15%</div>
+                                        <div class="metric-label">年成長率</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h5>📈 成長ドライバー</h5>
+                                <ul>
+                                    <li><strong>法改正効果:</strong> 2025年4月テレワーク義務化で企業需要急増</li>
+                                    <li><strong>人材不足:</strong> 2025年問題で介護人材38万人不足</li>
+                                    <li><strong>働き方改革:</strong> 企業の福利厚生強化ニーズ</li>
+                                    <li><strong>政府支援:</strong> 企業ベビーシッター割引券制度拡充</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-a-business" class="detail-content">
+                            <div class="detail-section">
+                                <h5>💼 サービス構造</h5>
+                                <p><strong>コアサービス:</strong></p>
+                                <ul>
+                                    <li>育児ケア（0-12歳）+ 英語教育</li>
+                                    <li>高齢者ケア（軽度-中度要介護）</li>
+                                    <li>多世代同時対応</li>
+                                    <li>緊急時24時間サポート</li>
+                                </ul>
+                                
+                                <p><strong>勤務体制:</strong></p>
+                                <p>変形労働時間制活用で8-16時間勤務×週3-4日</p>
+                                
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <small>法的コンプライアンス達成率: 85%</small>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-a-financial" class="detail-content">
+                            <div class="detail-section">
+                                <h5>💰 収益モデル</h5>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">60万円</div>
+                                        <div class="metric-label">月額基本料</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">3,000円</div>
+                                        <div class="metric-label">時間単価</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">40万円</div>
+                                        <div class="metric-label">初期費用</div>
+                                    </div>
+                                </div>
+                                
+                                <p><strong>3年収益予測:</strong></p>
+                                <ul>
+                                    <li>初年度: 1.44億円（20社契約）</li>
+                                    <li>2年度: 4.32億円（60社契約）</li>
+                                    <li>3年度: 7.2億円（100社契約）</li>
+                                </ul>
+                                
+                                <p><strong>営業利益率:</strong> 10% → 15% → 20%（スケール効果）</p>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-a-implementation" class="detail-content">
+                            <div class="detail-section">
+                                <h5>🚀 6ヶ月実装ロードマップ</h5>
+                                <p><strong>Phase 1 (1-2ヶ月): 基盤構築</strong></p>
+                                <ul>
+                                    <li>フィリピン送り出し機関提携</li>
+                                    <li>労働法コンプライアンス体制</li>
+                                    <li>システム基盤開発</li>
+                                </ul>
+                                
+                                <p><strong>Phase 2 (3-4ヶ月): パイロット</strong></p>
+                                <ul>
+                                    <li>3-5社でのテスト運用</li>
+                                    <li>サービス改善・KPI測定</li>
+                                    <li>営業チーム構築</li>
+                                </ul>
+                                
+                                <p><strong>Phase 3 (5-6ヶ月): 本格展開</strong></p>
+                                <ul>
+                                    <li>20社契約目標</li>
+                                    <li>地域拡大戦略</li>
+                                    <li>競合差別化強化</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-a-risk" class="detail-content">
+                            <div class="detail-section">
+                                <h5>⚠️ リスクマトリクス</h5>
+                                <p><strong>高リスク・高インパクト:</strong></p>
+                                <ul>
+                                    <li>労働基準法違反 → 社労士常駐でコンプライアンス強化</li>
+                                    <li>フィリピン人材確保困難 → 複数送り出し機関と提携</li>
+                                </ul>
+                                
+                                <p><strong>中リスク・中インパクト:</strong></p>
+                                <ul>
+                                    <li>大手企業の競合参入 → 先行者優位とサービス差別化</li>
+                                    <li>企業予算削減 → 長期契約とROI証明</li>
+                                </ul>
+                                
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <small>リスク対策完成度: 75%</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="click-hint">詳細を見る</div>
+                </div>
+                
+                <div class="pivot-card pivot-2" onclick="toggleDetails(this, 'strategy-b')">
+                    <div class="card-summary">
+                        <h3>🏠 戦略B: 在宅多世代ケア専門事業</h3>
+                        <div class="subtitle">住み込み回避の時間制サービス</div>
+                        <span class="expand-icon">▼</span>
+                        
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ メリット</h4>
+                                <ul>
+                                    <li>労働基準法違反回避</li>
+                                    <li>2025年問題で高齢者ケア需要急増</li>
+                                    <li>専門性の高いサービス展開</li>
+                                    <li>既存スキルの活用可能</li>
+                                    <li>地域密着型事業展開</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>⚠️ 課題</h4>
+                                <ul>
+                                    <li>単価が住み込みより低い</li>
+                                    <li>移動時間・交通費が発生</li>
+                                    <li>24時間体制は困難</li>
+                                    <li>スタッフ管理が複雑</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-details" id="details-strategy-b">
+                        <div class="detail-tabs">
+                            <div class="detail-tab active" onclick="switchTab(event, 'tab-b-market')">📊 市場分析</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-b-service')">🏠 サービス設計</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-b-financial')">💰 収益モデル</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-b-expansion')">📈 拡大戦略</div>
+                        </div>
+                        
+                        <div id="tab-b-market" class="detail-content active">
+                            <div class="detail-section">
+                                <h5>🎯 対象市場</h5>
+                                <p>共働き世帯（1,200万世帯）× 高齢者同居世帯の複合ニーズ</p>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">300万</div>
+                                        <div class="metric-label">対象世帯数</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">1,800億円</div>
+                                        <div class="metric-label">市場規模</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-b-service" class="detail-content">
+                            <div class="detail-section">
+                                <h5>🏠 サービス内容</h5>
+                                <ul>
+                                    <li><strong>基本ケア:</strong> 8-12時間在宅サービス</li>
+                                    <li><strong>育児:</strong> 0-15歳、学習サポート付き</li>
+                                    <li><strong>高齢者ケア:</strong> 日常生活支援・軽介護</li>
+                                    <li><strong>英語教育:</strong> 子供向け英会話組み込み</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-b-financial" class="detail-content">
+                            <div class="detail-section">
+                                <h5>💰 料金体系</h5>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">3,000円</div>
+                                        <div class="metric-label">基本時給</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">+500円</div>
+                                        <div class="metric-label">英語教育加算</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">+300円</div>
+                                        <div class="metric-label">介護専門加算</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-b-expansion" class="detail-content">
+                            <div class="detail-section">
+                                <h5>📈 成長戦略</h5>
+                                <ul>
+                                    <li>地域No.1確立後の隣接地域展開</li>
+                                    <li>地域包括支援センター提携</li>
+                                    <li>フランチャイズモデル検討</li>
+                                    <li>介護保険外サービス連携</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="click-hint">詳細を見る</div>
+                </div>
+                
+                <div class="pivot-card pivot-3" onclick="toggleDetails(this, 'strategy-c')">
+                    <div class="card-summary">
+                        <h3>💻 戦略C: オンライン英語+ケア融合サービス</h3>
+                        <div class="subtitle">デジタル・ハイブリッド型事業</div>
+                        <span class="expand-icon">▼</span>
+                        
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ メリット</h4>
+                                <ul>
+                                    <li>オンライン英会話市場拡大中</li>
+                                    <li>住み込み問題を根本的に解決</li>
+                                    <li>スケーラブルなビジネスモデル</li>
+                                    <li>初期投資を抑制可能</li>
+                                    <li>グローバル展開可能</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>⚠️ 課題</h4>
+                                <ul>
+                                    <li>オンライン英会話は激戦区</li>
+                                    <li>既存大手との差別化困難</li>
+                                    <li>技術投資が必要</li>
+                                    <li>対面ケアニーズには対応不可</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-details" id="details-strategy-c">
+                        <div class="detail-tabs">
+                            <div class="detail-tab active" onclick="switchTab(event, 'tab-c-market')">📊 市場機会</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-c-platform')">💻 プラットフォーム</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-c-revenue')">💰 収益モデル</div>
+                            <div class="detail-tab" onclick="switchTab(event, 'tab-c-tech')">🚀 技術戦略</div>
+                        </div>
+                        
+                        <div id="tab-c-market" class="detail-content active">
+                            <div class="detail-section">
+                                <h5>🎯 市場機会</h5>
+                                <p>オンライン英会話市場（900億円）× ケアサービス市場の融合</p>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">900億円</div>
+                                        <div class="metric-label">英会話市場</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">20%</div>
+                                        <div class="metric-label">年成長率</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">未開拓</div>
+                                        <div class="metric-label">ケア融合領域</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-c-platform" class="detail-content">
+                            <div class="detail-section">
+                                <h5>💻 サービス設計</h5>
+                                <ul>
+                                    <li><strong>オンライン英語:</strong> フィリピン講師マンツーマン</li>
+                                    <li><strong>バーチャルシッター:</strong> オンライン見守り・学習サポート</li>
+                                    <li><strong>対面ケア:</strong> 必要時のみハイブリッド対応</li>
+                                    <li><strong>専門プログラム:</strong> 年齢別ケア英語教育</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-c-revenue" class="detail-content">
+                            <div class="detail-section">
+                                <h5>💰 収益構造</h5>
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">19,800円</div>
+                                        <div class="metric-label">月額プレミアム</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">1,000円</div>
+                                        <div class="metric-label">単発レッスン</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">60%</div>
+                                        <div class="metric-label">粗利率</div>
+                                    </div>
+                                </div>
+                                <p><strong>3年収益予測:</strong> 3.6億円 → 10.8億円 → 18億円</p>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-c-tech" class="detail-content">
+                            <div class="detail-section">
+                                <h5>🚀 技術開発</h5>
+                                <ul>
+                                    <li><strong>AI英語レベル診断:</strong> 個別カリキュラム自動生成</li>
+                                    <li><strong>マルチデバイス対応:</strong> PC・タブレット・スマホ</li>
+                                    <li><strong>学習記録管理:</strong> 家族全体の進捗可視化</li>
+                                    <li><strong>緊急通報機能:</strong> 高齢者見守り統合</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="click-hint">詳細を見る</div>
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <h2>📅 推奨実装タイムライン（戦略A採用の場合）</h2>
+                <div class="timeline-grid">
+                    <div class="timeline-item">
+                        <h4>Phase 1: 基盤構築（1-3ヶ月）</h4>
+                        <ul>
+                            <li>フィリピン送り出し機関との提携</li>
+                            <li>変形労働時間制の就業規則整備</li>
+                            <li>企業向けサービス設計</li>
+                            <li>法務・労務コンプライアンス体制</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4>Phase 2: パイロット展開（4-6ヶ月）</h4>
+                        <ul>
+                            <li>法改正対応企業へのアプローチ</li>
+                            <li>3-5社でのパイロット運用</li>
+                            <li>サービス改善とKPI測定</li>
+                            <li>ケーススタディ作成</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4>Phase 3: 本格展開（7-12ヶ月）</h4>
+                        <ul>
+                            <li>営業チーム強化</li>
+                            <li>企業型ベビーシッター制度活用</li>
+                            <li>サービス地域拡大</li>
+                            <li>競合差別化戦略実行</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="risk-analysis">
+                <h3>⚠️ リスク分析と対策</h3>
+                
+                <div class="risk-item">
+                    <span class="risk-icon">⚖️</span>
+                    <div>
+                        <strong>法的リスク:</strong> 労働基準法違反、36協定締結漏れ
+                        <br><em>対策: 社労士との連携、定期的な法務監査</em>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <span class="risk-icon">👥</span>
+                    <div>
+                        <strong>人材確保リスク:</strong> フィリピン側の手続き複雑化
+                        <br><em>対策: 複数の送り出し機関との提携、現地パートナーの確保</em>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <span class="risk-icon">💰</span>
+                    <div>
+                        <strong>収益性リスク:</strong> 企業の予算削減、競合参入
+                        <br><em>対策: 長期契約の確保、差別化サービスの強化</em>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="#" class="btn" onclick="showDetails('strategy-a')">🚀 戦略A まとめ</a>
+                <a href="#" class="btn" onclick="showDetails('strategy-b')">🏠 戦略B まとめ</a>
+                <a href="#" class="btn" onclick="showDetails('strategy-c')">💻 戦略C まとめ</a>
+                <a href="#" class="btn secondary" onclick="showDetails('financial')">💰 全戦略 収益比較</a>
+                <a href="#" class="btn secondary" onclick="showDetails('legal')">⚖️ 法務チェックリスト</a>
+                <a href="#" class="btn secondary" onclick="openComparison()">⚡ 3戦略 一覧比較</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleDetails(card, strategyId) {
+            // すべてのカードから active クラスを削除
+            document.querySelectorAll('.pivot-card').forEach(c => c.classList.remove('active'));
+            
+            // すべての詳細を閉じる
+            document.querySelectorAll('.card-details').forEach(details => {
+                details.classList.remove('expanded');
+            });
+            
+            // クリックされたカードをアクティブにして詳細を展開
+            const details = card.querySelector('.card-details');
+            if (details && !details.classList.contains('expanded')) {
+                card.classList.add('active');
+                details.classList.add('expanded');
+                
+                // アニメーション効果
+                setTimeout(() => {
+                    details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+                
+                // プログレスバーのアニメーション
+                setTimeout(() => {
+                    details.querySelectorAll('.progress-fill').forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => bar.style.width = width, 100);
+                    });
+                }, 500);
+            } else {
+                card.classList.remove('active');
+                if (details) details.classList.remove('expanded');
+            }
+        }
+        
+        function switchTab(event, tabId) {
+            event.stopPropagation(); // カード展開を防ぐ
+            
+            const clickedTab = event.target;
+            const tabContainer = clickedTab.closest('.card-details');
+            
+            // 同じカード内のタブとコンテンツを操作
+            const tabs = tabContainer.querySelectorAll('.detail-tab');
+            const contents = tabContainer.querySelectorAll('.detail-content');
+            
+            // すべてのタブとコンテンツから active を削除
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // クリックされたタブと対応するコンテンツをアクティブに
+            clickedTab.classList.add('active');
+            const targetContent = tabContainer.querySelector('#' + tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        }
+        
+        function showDetails(type) {
+            const details = {
+                'strategy-a': `
+📋 戦略A詳細実装プラン：企業向けB2B多世代ケアプラットフォーム
+
+🎯 市場参入戦略
+• ターゲット: 従業員300人超企業（法改正義務対象）
+• アプローチ: 2025年法改正対応コンサルティング併用
+• 営業窓口: 人事部門・総務部門への直接営業
+• 差別化: フィリピン専門×多世代ケア×英語教育
+
+🛠️ サービス設計
+• 育児ケア: 0-12歳対応、英語教育付き
+• 高齢者ケア: 軽度-中度要介護者対応  
+• 勤務体制: 8-16時間×週3-4日（変形労働時間制活用）
+• 付加サービス: 家事代行、通院同行、緊急対応
+
+💰 収益構造
+• 基本料金: 月額50-80万円/企業
+• 利用料: 時間×人数課金（2,500-3,500円/時間）
+• 初期費用: 設置・研修費用（30-50万円）
+• 年間契約割引: 10-15%
+
+📊 成功要因
+• 法改正タイミングでの先行者優位
+• 企業の働き方改革ニーズに直接対応
+• 高単価・長期契約による安定収益
+• 全国展開可能なスケーラブルモデル
+
+💡 成功のカギ
+カード形式の詳細情報をご確認ください！各戦略カードをクリックすると、さらに詳細な市場分析・事業モデル・収益予測・実装プラン・リスク分析がタブ形式で表示されます。
+                `,
+                'strategy-b': `
+📋 戦略B詳細実装プラン：在宅多世代ケア専門事業
+
+🎯 市場参入戦略
+• ターゲット: 共働き世帯 + 高齢者世帯の複合家庭
+• アプローチ: 地域密着型サービスとして展開
+• 営業戦略: 口コミ・紹介を重視したコミュニティマーケティング
+• 差別化: 多世代同時対応の専門性
+
+🛠️ サービス設計
+• 基本サービス: 8-12時間の在宅ケア（住み込み回避）
+• 育児: 0-15歳まで対応、学習サポート付き
+• 高齢者ケア: 日常生活支援・軽介護・話し相手
+• 英語教育: 子供向け英会話レッスン組み込み
+• 勤務体制: 朝8時-夜8時、週4-5日
+
+💰 収益構造
+• 基本料金: 時給2,800-3,500円
+• 英語教育加算: +500円/時
+• 介護専門加算: +300円/時  
+• 夜間・休日加算: +20-30%
+• 交通費: 実費請求
+
+📊 成長戦略
+• 地域No.1ポジション確立後、隣接地域展開
+• 介護保険外サービスとの連携
+• 地域包括支援センターとの提携
+• フランチャイズ展開検討
+
+💡 詳細分析
+戦略Bカードをクリックして、市場分析・サービス設計・収益モデル・拡大戦略の詳細タブをご確認ください！
+                `,
+                'strategy-c': `
+📋 戦略C詳細実装プラン：オンライン英語+ケア融合サービス
+
+🎯 市場参入戦略
+• ターゲット: デジタルネイティブの30-40代親世代
+• アプローチ: オンライン完結型サービス
+• 営業戦略: SNS・インフルエンサーマーケティング
+• 差別化: ケア専門英語教育プログラム
+
+🛠️ サービス設計
+• オンライン英語: フィリピン講師によるマンツーマンレッスン
+• バーチャルシッター: オンラインでの学習サポート・見守り
+• 対面ケア: 必要時のみ派遣（ハイブリッド型）
+• 専門プログラム: 
+  - 子供：遊びながら学ぶ英会話
+  - 高齢者：認知症予防英語プログラム
+  - 家事：英語での料理・掃除指導
+
+💰 収益構造
+• 月額サブスク: 9,800-29,800円/月
+• オンデマンド課金: 1回500-1,500円
+• 対面サービス: 3,000円/時（追加料金）
+• 企業契約: 福利厚生プランとして提供
+
+🚀 技術基盤
+• 独自学習プラットフォーム開発
+• AI英語レベル診断機能
+• 家族全員対応マルチアカウント
+• 学習進捗・ケア記録の一元管理
+
+💡 高収益性
+戦略Cカードをクリックして、市場機会・プラットフォーム・収益モデル・技術戦略の詳細をご確認ください！最高の収益性を誇る戦略です。
+                `,
+                'financial': `
+💰 詳細収益試算（全戦略比較）
+
+📊 戦略A：企業向けB2Bプラットフォーム
+初年度目標:
+• 契約企業数: 20社
+• 平均月額: 60万円/社  
+• 年間売上: 1.44億円
+• 粗利率: 40%
+• 営業利益: 1,440万円（10%）
+
+3年目標:
+• 契約企業数: 100社
+• 年間売上: 7.2億円  
+• 営業利益: 1.44億円（20%）
+
+📊 戦略B：在宅多世代ケア専門
+初年度目標:
+• 稼働スタッフ数: 30名
+• 平均時給: 3,000円
+• 月間稼働時間: 4,800時間
+• 年間売上: 1.73億円
+• 粗利率: 35%
+• 営業利益: 2,595万円（15%）
+
+3年目標:
+• 稼働スタッフ数: 100名
+• 年間売上: 5.76億円
+• 営業利益: 1.15億円（20%）
+
+📊 戦略C：オンライン英語+ケア融合
+初年度目標:
+• 有料会員数: 2,000名
+• 平均月額: 15,000円
+• 年間売上: 3.6億円
+• 粗利率: 60%（オンライン中心）
+• 営業利益: 7,200万円（20%）
+
+3年目標:
+• 有料会員数: 10,000名
+• 年間売上: 18億円
+• 営業利益: 5.4億円（30%）
+
+💡 収益性分析
+• 戦略A：安定性が高く、B2B契約で予測可能
+• 戦略B：労働集約的だが地域密着で安定
+• 戦略C：最も収益性高いが競争激化リスク
+
+🎯 推奨戦略
+市場参入の確実性と収益の安定性から「戦略A」を推奨
+ただし、資金力があれば「戦略C」の成長性も魅力的
+                `,
+                'legal': `
+⚖️ 包括的法務チェックリスト（全戦略共通ベース）
+
+✅ 労働法関連（優先度：最高）
+□ 変形労働時間制導入（1ヶ月単位）
+□ 36協定締結・労基署届出  
+□ 労働条件通知書テンプレート作成
+□ 就業規則改定（長時間勤務対応）
+□ 割増賃金計算システム構築
+□ 勤務間インターバル制度検討
+□ 安全配慮義務体制構築
+□ 労災保険加入確認
+
+✅ フィリピン人雇用関連（優先度：最高）
+□ DMW（旧POEA）雇用主登録手続き
+□ MWO（在日フィリピン移住労働者事務所）面接対応
+□ 送り出し機関との契約締結（複数社推奨）
+□ 在留資格申請サポート体制構築
+□ 技能実習・特定技能制度活用検討
+□ 社会保険（健保・厚生年金・雇保）加入
+□ 住民税・所得税の源泉徴収体制
+
+✅ 事業許可・届出（優先度：高）
+□ 有料職業紹介事業許可（厚労省）
+□ 労働者派遣事業許可検討
+□ 古物商許可（家事代行で必要な場合）
+□ 業務災害保険・損害保険加入
+□ 個人情報保護法対応体制
+
+✅ 契約・約款整備（優先度：高）
+□ 企業向けサービス契約書作成
+□ 個人向けサービス利用規約
+□ 個人情報保護・秘密保持契約
+□ 利用者・家族同意書
+□ 緊急時対応マニュアル
+□ 苦情・トラブル対応体制
+
+✅ 戦略別追加要件
+
+🚀 戦略A追加：
+□ 企業間基本契約書
+□ SLA（サービス品質保証）契約
+□ 大口顧客向けカスタマイズ契約
+
+🏠 戦略B追加：
+□ 訪問介護事業者指定申請
+□ 居宅サービス事業者登録
+□ 地域包括支援センター連携契約
+
+💻 戦略C追加：
+□ オンラインサービス利用規約
+□ 知的財産権管理（教材・システム）
+□ プラットフォーム事業者として の責任範囲明確化
+
+⚠️ 最重要リスクと対策
+• 労働時間管理不備 → 勤怠管理システム導入必須
+• フィリピン側手続き不備 → 現地パートナー確保
+• 事故・トラブル時の責任 → 保険加入と責任範囲明確化
+• 個人情報漏洩 → セキュリティ体制とスタッフ教育
+
+🏢 必須専門家チーム
+• 社会保険労務士（労働法・給与計算専門）
+• 行政書士（入管・許可申請専門）  
+• 弁護士（契約書・紛争対応）
+• 税理士（法人税・消費税・源泉徴収）
+• システム専門家（個人情報保護・セキュリティ）
+
+📅 法務整備スケジュール（推奨）
+1-2ヶ月目：基本許可・登録申請
+3-4ヶ月目：労働法関連整備
+5-6ヶ月目：契約書・規約類完成
+7-8ヶ月目：フィリピン側手続き完了
+9-10ヶ月目：総合リーガルチェック
+                `
+            };
+            
+            // モーダル表示機能を追加
+            showModal(details[type] || '詳細情報を準備中です。');
+        }
+        
+        function openComparison() {
+            const comparisonContent = `
+⚡ 3戦略 一覧比較表
+
+📊 基本情報比較
+┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
+│     項目         │     戦略A       │     戦略B       │     戦略C       │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ ターゲット       │ 企業（B2B）     │ 個人世帯（B2C） │ 個人・企業混合   │
+│ 収益モデル       │ 月額+利用料     │ 時間制課金      │ サブスク中心     │
+│ 初期投資         │ 高（500-800万） │ 中（200-400万） │ 低（100-200万） │
+│ スケーラビリティ │ 高              │ 中              │ 最高            │
+│ 法的リスク       │ 中              │ 低              │ 最低            │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+
+💰 収益性比較（3年後予測）
+• 戦略A: 年間売上 7.2億円、営業利益 1.44億円（20%）
+• 戦略B: 年間売上 5.76億円、営業利益 1.15億円（20%）  
+• 戦略C: 年間売上 18億円、営業利益 5.4億円（30%）
+
+🎯 推奨度ランキング
+1位 🥇 戦略A - 安定性×成長性のバランス最良
+2位 🥈 戦略C - 最高収益性だが競争激化リスク
+3位 🥉 戦略B - 確実だが成長性に限界
+
+⚖️ リスク・リターン評価
+• 戦略A: 中リスク・中リターン（推奨）
+• 戦略B: 低リスク・低リターン
+• 戦略C: 高リスク・高リターン
+
+🚀 実装難易度
+• 戦略A: ★★★☆☆（法務・営業力が要）
+• 戦略B: ★★☆☆☆（既存スキル活用可）
+• 戦略C: ★★★★☆（技術投資・差別化要）
+
+💡 最終推奨
+現在の事業基盤と市場環境を考慮すると【戦略A】が最適。
+法改正という追い風を活かし、安定的な成長が見込める。
+
+資金力があり、リスクを取れるなら【戦略C】も魅力的。
+オンライン市場での先行者利益を狙える可能性。
+            `;
+            showModal(comparisonContent);
+        }
+        
+        function showModal(content) {
+            // モーダルを動的に作成
+            const modal = document.createElement('div');
+            modal.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 100vh;
+                    background: rgba(0, 0, 0, 0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                    backdrop-filter: blur(5px);
+                " onclick="this.remove()">
+                    <div style="
+                        background: white;
+                        max-width: 800px;
+                        max-height: 80vh;
+                        margin: 20px;
+                        padding: 30px;
+                        border-radius: 15px;
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                        overflow-y: auto;
+                        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                        line-height: 1.6;
+                    " onclick="event.stopPropagation()">
+                        <div style="
+                            position: sticky;
+                            top: 0;
+                            background: white;
+                            padding-bottom: 20px;
+                            margin-bottom: 20px;
+                            border-bottom: 2px solid #eee;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                        ">
+                            <h2 style="margin: 0; color: #2c3e50;">詳細情報</h2>
+                            <button onclick="this.closest('[onclick]').remove()" style="
+                                background: #e74c3c;
+                                color: white;
+                                border: none;
+                                border-radius: 50%;
+                                width: 30px;
+                                height: 30px;
+                                cursor: pointer;
+                                font-size: 18px;
+                            ">×</button>
+                        </div>
+                        <div style="white-space: pre-line; color: #333;">${content}</div>
+                        <div style="margin-top: 30px; text-align: center;">
+                            <button onclick="this.closest('[onclick]').remove()" style="
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                color: white;
+                                padding: 12px 25px;
+                                border: none;
+                                border-radius: 25px;
+                                cursor: pointer;
+                                font-size: 1rem;
+                                font-weight: 600;
+                            ">閉じる</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        // 初期化とイベントリスナー
+        document.addEventListener('DOMContentLoaded', function() {
+            // カードの初期状態設定
+            document.querySelectorAll('.pivot-card').forEach(card => {
+                const expandIcon = card.querySelector('.expand-icon');
+                if (expandIcon) {
+                    card.addEventListener('mouseenter', function() {
+                        expandIcon.style.transform = 'scale(1.2)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        if (!card.classList.contains('active')) {
+                            expandIcon.style.transform = 'scale(1)';
+                        }
+                    });
+                }
+            });
+            
+            // プログレスバーの初期化
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                bar.dataset.targetWidth = targetWidth;
+            });
+        });
+    </script>
+</body>
+</html>
